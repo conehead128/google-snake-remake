@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Google Snake</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <main class="game-shell" id="gameShell">
+      <!-- Authentic Google Snake Top Bar (#4A752C) -->
+      <header class="hud-bar" id="hudBar">
+        <div class="hud-left">
+          <div class="stat-item" title="Score">
+            <canvas id="hudFruitIcon" class="hud-icon-canvas" width="36" height="36" aria-hidden="true"></canvas>
+            <span class="stat-value" id="scoreValue">0</span>
+          </div>
+          <div class="stat-item" title="High Score">
+            <svg class="hud-svg-icon" viewBox="0 0 28 28" aria-hidden="true">
+              <path fill="#FFD43B" d="M21 5h-2.5V3.5a.5.5 0 0 0-.5-.5h-8a.5.5 0 0 0-.5.5V5H7a2 2 0 0 0-2 2v1.5c0 3.05 2.25 5.56 5.18 5.95A5.98 5.98 0 0 0 12.5 17.7V21H9a1 1 0 0 0-1 1v2h12v-2a1 1 0 0 0-1-1h-3.5v-3.3a5.98 5.98 0 0 0 2.32-3.25C20.75 14.06 23 11.55 23 8.5V7a2 2 0 0 0-2-2zM7 8.5V7h2.5v4.85C8.05 11.35 7 10.05 7 8.5zm14 0c0 1.55-1.05 2.85-2.5 3.35V7H21v1.5z"/>
+              <path fill="#F5B800" d="M14 3h4a.5.5 0 0 1 .5.5V5H21a2 2 0 0 1 2 2v1.5c0 3.05-2.25 5.56-5.18 5.95A5.98 5.98 0 0 1 15.5 17.7V21H19a1 1 0 0 1 1 1v2h-6V3z" opacity="0.28"/>
+            </svg>
+            <span class="stat-value" id="bestValue">0</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button class="icon-btn" id="pauseBtn" title="Pause (P)" aria-label="Pause game">
+            <svg viewBox="0 0 24 24">
+              <path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="soundBtn" title="Mute / Unmute (M)" aria-label="Toggle sound">
+            <svg viewBox="0 0 24 24" id="soundIconOn">
+              <path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+            </svg>
+            <svg viewBox="0 0 24 24" id="soundIconOff" class="hidden">
+              <path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Open settings">
+            <svg viewBox="0 0 24 24">
+              <path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Green Grass Wall Frame (#578A34) -->
+      <div class="board-frame" id="boardFrame">
+        <div class="canvas-stage" id="canvasStage">
+          <canvas id="gameCanvas"></canvas>
+
+          <!-- Clean Google-style minimal directional key hint (no dark AI glass box) -->
+          <div class="start-hint hidden" id="startHint" aria-live="polite">
+            <div class="keycap-row"><span class="keycap">▲</span></div>
+            <div class="keycap-row">
+              <span class="keycap">◀</span>
+              <span class="keycap">▼</span>
+              <span class="keycap">▶</span>
+            </div>
+          </div>
+
+          <!-- Pause Overlay -->
+          <div class="overlay hidden" id="pauseOverlay">
+            <div class="google-dialog pause-dialog">
+              <div class="pause-card">
+                <div class="pause-title">Paused</div>
+                <div class="pause-sub">Press P or Esc to continue</div>
+              </div>
+              <div class="dialog-btn-row">
+                <button class="g-btn g-btn-play" id="resumeBtn">
+                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                  <span>Resume</span>
+                </button>
+                <button class="g-btn g-btn-icon" id="pauseRestartBtn" title="Restart (R)" aria-label="Restart game">
+                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Authentic Google Snake Main Menu / Game Over / Settings Overlay -->
+          <div class="overlay" id="menuOverlay">
+            <div class="google-dialog" id="menuDialog">
+              <!-- VIEW 1: Iconic Google Snake Sky & Hills Score Card -->
+              <div class="scene-card" id="sceneCard">
+                <canvas id="menuSceneCanvas" width="300" height="270"></canvas>
+                <div class="scene-scores">
+                  <div class="scene-score-col">
+                    <canvas id="bannerFruitIcon" width="52" height="52" aria-hidden="true"></canvas>
+                    <span class="scene-score-num" id="menuScore">0</span>
+                  </div>
+                  <div class="scene-score-col">
+                    <svg class="scene-trophy" viewBox="0 0 28 28" aria-hidden="true">
+                      <path fill="#FFD43B" d="M21 5h-2.5V3.5a.5.5 0 0 0-.5-.5h-8a.5.5 0 0 0-.5.5V5H7a2 2 0 0 0-2 2v1.5c0 3.05 2.25 5.56 5.18 5.95A5.98 5.98 0 0 0 12.5 17.7V21H9a1 1 0 0 0-1 1v2h12v-2a1 1 0 0 0-1-1h-3.5v-3.3a5.98 5.98 0 0 0 2.32-3.25C20.75 14.06 23 11.55 23 8.5V7a2 2 0 0 0-2-2zM7 8.5V7h2.5v4.85C8.05 11.35 7 10.05 7 8.5zm14 0c0 1.55-1.05 2.85-2.5 3.35V7H21v1.5z"/>
+                      <path fill="#F5B800" d="M14 3h4a.5.5 0 0 1 .5.5V5H21a2 2 0 0 1 2 2v1.5c0 3.05-2.25 5.56-5.18 5.95A5.98 5.98 0 0 1 15.5 17.7V21H19a1 1 0 0 1 1 1v2h-6V3z" opacity="0.28"/>
+                    </svg>
+                    <span class="scene-score-num" id="menuBest">0</span>
+                  </div>
+                </div>
+                <div class="scene-result-ribbon hidden" id="bannerStatus">GAME OVER</div>
+                <div class="new-best-tag hidden" id="newBestPill">NEW BEST</div>
+              </div>
+
+              <!-- VIEW 2: Google Snake Settings Card (Visual Icon Selectors) -->
+              <div class="settings-card hidden" id="settingsCard">
+                <div class="settings-header">
+                  <span class="settings-title">Game Settings</span>
+                  <button class="settings-close-btn" id="closeSettingsBtn" aria-label="Back to menu" title="Back">
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                  </button>
+                </div>
+                <div class="settings-body" id="settingsBody">
+                  <div class="g-setting-row" data-setting="mode">
+                    <span class="g-setting-name">Mode</span>
+                    <div class="g-icon-strip" id="modeOptions"></div>
+                  </div>
+                  <div class="g-setting-row" data-setting="fruit">
+                    <span class="g-setting-name">Fruit</span>
+                    <div class="g-icon-strip" id="fruitOptions"></div>
+                  </div>
+                  <div class="g-setting-row" data-setting="appleCount">
+                    <span class="g-setting-name">Apples</span>
+                    <div class="g-icon-strip" id="appleCountOptions"></div>
+                  </div>
+                  <div class="g-setting-row" data-setting="speed">
+                    <span class="g-setting-name">Speed</span>
+                    <div class="g-icon-strip" id="speedOptions"></div>
+                  </div>
+                  <div class="g-setting-row" data-setting="boardSize">
+                    <span class="g-setting-name">Board</span>
+                    <div class="g-icon-strip" id="boardSizeOptions"></div>
+                  </div>
+                  <div class="g-setting-row" data-setting="color">
+                    <span class="g-setting-name">Snake</span>
+                    <div class="g-swatch-strip" id="colorOptions"></div>
+                  </div>
+                  <div class="g-setting-row" data-setting="theme">
+                    <span class="g-setting-name">Theme</span>
+                    <div class="g-swatch-strip" id="themeOptions"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Google Blue Action Row right below the card -->
+              <div class="dialog-btn-row">
+                <button class="g-btn g-btn-play" id="playBtn">
+                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                  <span id="playBtnText">Play</span>
+                </button>
+                <button class="g-btn g-btn-icon" id="toggleCustomizeBtn" title="Settings" aria-label="Settings">
+                  <svg viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                  </svg>
+                </button>
+                <button class="g-btn g-btn-icon" id="shuffleBtn" title="Shuffle Settings" aria-label="Randomize settings">
+                  <svg viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile / Touch D-Pad -->
+      <div class="touch-controls" id="touchControls" aria-label="Directional controls">
+        <button class="dpad-btn" data-dir="up" aria-label="Move up">▲</button>
+        <div class="dpad-mid">
+          <button class="dpad-btn" data-dir="left" aria-label="Move left">◀</button>
+          <button class="dpad-btn" data-dir="down" aria-label="Move down">▼</button>
+          <button class="dpad-btn" data-dir="right" aria-label="Move right">▶</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="renderer.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

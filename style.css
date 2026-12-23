@@ -1,0 +1,612 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --page-bg: #F1F3F4;
+  --hud-bg: #4A752C;
+  --border-bg: #578A34;
+  --sky-bg: #4DC1F9;
+  --card-bg: #FFFFFF;
+  --card-text: #3C4043;
+  --card-muted: #5F6368;
+  --opt-bg: #F1F3F4;
+  --opt-hover: #E8EAED;
+  --opt-active-bg: #E8F0FE;
+  --opt-active-accent: #1573E6;
+  --g-blue: #1573E6;
+  --g-blue-hover: #1367D1;
+  --g-blue-active: #0F59B5;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: Roboto, "Google Sans", Arial, sans-serif;
+  background: var(--page-bg);
+  color: #FFFFFF;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: background-color 0.22s ease;
+}
+
+.page-wrapper {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* Clean Google Search Card Frame */
+.game-shell {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.14),
+    0 6px 24px rgba(0, 0, 0, 0.1);
+  background: var(--border-bg);
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Authentic Google Snake Header (#4A752C) */
+.hud-bar {
+  height: 64px;
+  background: var(--hud-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.hud-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-icon-canvas {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+.hud-svg-icon {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 500;
+  color: #FFFFFF;
+  min-width: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.icon-btn:active {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.icon-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Solid Flat Grass Wall Frame (#578A34) */
+.board-frame {
+  padding: 22px;
+  background: var(--border-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.canvas-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#gameCanvas {
+  display: block;
+}
+
+/* Minimal translucent Google-style directional hint (no dark glass box) */
+.start-hint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  pointer-events: none;
+  opacity: 0.88;
+  animation: gentlePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes gentlePulse {
+  0%, 100% { opacity: 0.65; transform: translateX(-50%) scale(0.98); }
+  50% { opacity: 0.95; transform: translateX(-50%) scale(1.02); }
+}
+
+.keycap-row {
+  display: flex;
+  gap: 5px;
+}
+
+.keycap {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  color: var(--hud-bg);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.24);
+}
+
+/* Dimmed Board Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  z-index: 10;
+  animation: fadeIn 0.14s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Authentic Google Snake Floating Dialog Stack (Card + Separate Blue Button Bar) */
+.google-dialog {
+  width: 300px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: cardPop 0.18s cubic-bezier(0.2, 0.85, 0.3, 1.05);
+}
+
+.google-dialog.wide-settings {
+  width: 378px;
+}
+
+@keyframes cardPop {
+  from { transform: translateY(-20px) scale(0.95); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Iconic Sky-Blue Scenery Card */
+.scene-card {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #4DC1F9;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+#menuSceneCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-scores {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 54px;
+  pointer-events: none;
+}
+
+.scene-score-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.scene-trophy {
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.12));
+}
+
+.scene-score-num {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: #FFFFFF;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-result-ribbon {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #FFFFFF;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 2px 10px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.new-best-tag {
+  position: absolute;
+  top: 126px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #FFD43B;
+  color: #5D4037;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  padding: 2px 9px;
+  border-radius: 4px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+}
+
+/* Google Snake Settings Card */
+.settings-card {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--card-bg);
+  color: var(--card-text);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.settings-header {
+  height: 44px;
+  background: var(--hud-bg);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 16px;
+  transition: background-color 0.2s ease;
+}
+
+.settings-title {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.settings-close-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.settings-close-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.settings-close-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.settings-body {
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 410px;
+  overflow-y: auto;
+}
+
+.g-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+}
+
+.g-setting-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--card-muted);
+  width: 50px;
+  flex-shrink: 0;
+}
+
+.g-icon-strip,
+.g-swatch-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+  flex: 1;
+}
+
+.g-opt-btn {
+  height: 34px;
+  min-width: 34px;
+  padding: 0 7px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: var(--opt-bg);
+  color: var(--card-text);
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.g-opt-btn:hover {
+  background: var(--opt-hover);
+}
+
+.g-opt-btn.active {
+  background: var(--opt-active-bg);
+  border-color: var(--opt-active-accent);
+  color: var(--opt-active-accent);
+}
+
+.g-opt-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.g-opt-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.g-opt-btn canvas {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.g-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2.5px solid transparent;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+  transition: transform 0.1s ease;
+}
+
+.g-swatch:hover {
+  transform: scale(1.08);
+}
+
+.g-swatch.active {
+  border-color: var(--card-text);
+  box-shadow: 0 0 0 2px var(--card-bg) inset;
+}
+
+.g-theme-tile {
+  width: 32px;
+  height: 28px;
+  border-radius: 6px;
+  border: 2.5px solid transparent;
+  cursor: pointer;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.g-theme-tile.active {
+  border-color: var(--opt-active-accent);
+  box-shadow: 0 0 0 1px var(--opt-active-accent);
+}
+
+/* Pause Card */
+.pause-card {
+  background: var(--sky-bg);
+  border-radius: 8px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+.pause-title {
+  font-size: 26px;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.pause-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Authentic Google Blue Button Row floating below card */
+.dialog-btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+.g-btn {
+  border: none;
+  border-radius: 8px;
+  height: 52px;
+  background: var(--g-blue);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  transition: background-color 0.12s ease, transform 0.08s ease;
+}
+
+.g-btn:hover {
+  background: var(--g-blue-hover);
+}
+
+.g-btn:active {
+  background: var(--g-blue-active);
+  transform: translateY(1px);
+}
+
+.g-btn-play {
+  flex: 1;
+}
+
+.g-btn-play svg {
+  width: 24px;
+  height: 24px;
+}
+
+.g-btn-icon {
+  width: 52px;
+  flex-shrink: 0;
+}
+
+.g-btn-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Touch D-Pad */
+.touch-controls {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0 14px;
+  background: var(--hud-bg);
+}
+
+.dpad-mid {
+  display: flex;
+  gap: 12px;
+}
+
+.dpad-btn {
+  width: 54px;
+  height: 46px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dpad-btn:active {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .page-wrapper {
+    padding: 4px;
+  }
+
+  .hud-bar {
+    height: 54px;
+    padding: 0 12px;
+  }
+
+  .board-frame {
+    padding: 10px;
+  }
+
+  .touch-controls {
+    display: flex;
+  }
+}

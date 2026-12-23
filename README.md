@@ -1,5 +1,7 @@
 # Google Snake Remake
 
+![Google Snake Remake Gameplay](assets/preview.png)
+
 A faithful, zero-dependency HTML5 Canvas remake of **Google Snake** with authentic sound effects, animations, modes, and customizable themes.
 
 ## Features
